@@ -1,3 +1,4 @@
+import { API_URL } from '../api'
 import { useState } from "react"
 
 function ApplicationForm({ onSubmitSuccess }) {
@@ -10,8 +11,7 @@ function ApplicationForm({ onSubmitSuccess }) {
 
     const handleSubmit = async() => {
       const token = localStorage.getItem('token')
-      console.log('Submitting status:', status)
-      const response = await fetch("https://job-tracker-production-87db.up.railway.app/applications", {
+      const response = await fetch(`${API_URL}/applications`, {
       method: "POST",
       headers: {
           "Authorization": `Bearer ${token}`,
@@ -26,8 +26,10 @@ function ApplicationForm({ onSubmitSuccess }) {
         contactName: contactName
         }),
       })
-      const data = await response.json()
-      console.log(data)
+      if (!response.ok) {
+        alert('Could not save the application. Please try again.')
+        return
+      }
       onSubmitSuccess()
       setCompanyName('')
       setRole('')

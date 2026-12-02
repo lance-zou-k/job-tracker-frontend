@@ -1,9 +1,10 @@
+import { API_URL } from '../api'
 
 function ApplicationTable({ applications, triggerRefresh}) {
 
   const handleDelete = async(id) => {
       const token = localStorage.getItem('token')
-      await fetch(`https://job-tracker-production-87db.up.railway.app/applications/${id}`, {
+      await fetch(`${API_URL}/applications/${id}`, {
         method: "DELETE",
         headers: {
           "Authorization": `Bearer ${token}`

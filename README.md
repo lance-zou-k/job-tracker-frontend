@@ -1,16 +1,53 @@
-# React + Vite
+# Job Application Tracker — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![CI](https://github.com/lance-zou-k/job-tracker-frontend/actions/workflows/ci.yml/badge.svg)
 
-Currently, two official plugins are available:
+The React frontend for the Job Application Tracker, a full-stack app for tracking job applications from first submission to final outcome.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The Spring Boot REST API lives in [job-tracker](https://github.com/lance-zou-k/job-tracker). Screenshots, architecture and the API reference are in that repo's README.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Sign up and log in; the JWT from the API is stored and sent with every request
+- Automatic logout when the token expires
+- Dashboard with counts for each stage, total applications and response rate
+- Add applications (company, role, status, date applied, notes, contact) and delete them
+- Styled with Tailwind CSS
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+React 19, Vite, Tailwind CSS, ESLint. GitHub Actions lints and builds every push.
+
+## Project Structure
+
+```
+src/
+  App.jsx                      login state, fetching applications, page layout
+  api.js                       API base URL (from VITE_API_URL)
+  components/
+    Login.jsx                  login / register form
+    Dashboard.jsx              stage counts, total and response rate
+    ApplicationForm.jsx        add an application
+    ApplicationTable.jsx       list and delete applications
+```
+
+## Getting Started
+
+Requires Node.js 20+ and the [backend](https://github.com/lance-zou-k/job-tracker) running.
+
+```bash
+npm install
+cp .env.example .env     # set VITE_API_URL if the API isn't on http://localhost:8080
+npm run dev
+```
+
+The app runs on `http://localhost:5173`. The backend allows this origin by default. For a deployed frontend, add its URL to the backend's `CORS_ALLOWED_ORIGINS`.
+
+## Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Run ESLint |

@@ -1,3 +1,4 @@
+import { API_URL } from '../api'
 import { useState } from "react"
 
 function Login({onLoginSuccess}) {
@@ -6,7 +7,7 @@ function Login({onLoginSuccess}) {
     const [isRegistering, setIsRegistering] = useState(false)
 
     const handleRegister = async() =>{
-        const response = await fetch("https://job-tracker-production-87db.up.railway.app/auth/register", {
+        const response = await fetch(`${API_URL}/auth/register`, {
         method: "POST",
         headers:{
             "Content-Type": "application/json"
@@ -16,14 +17,17 @@ function Login({onLoginSuccess}) {
         password: password
         }),
         })
-        const token = await response.text()
-        console.log(token)
+        const message = await response.text()
+        if (!response.ok) {
+            alert(message || 'Registration failed.')
+            return
+        }
         alert('Registered successfully! Please log in.')
         setIsRegistering(false)
     }
 
     const handleLogin = async() => {
-        const response = await fetch("https://job-tracker-production-87db.up.railway.app/auth/login", {
+        const response = await fetch(`${API_URL}/auth/login`, {
             method: "POST",
             headers:{
                 "Content-Type": "application/json"
@@ -35,7 +39,6 @@ function Login({onLoginSuccess}) {
         })
         if(response.ok){
             const token = await response.text()
-            console.log(token)
             localStorage.setItem('token', token)
             onLoginSuccess()
         } else {
