@@ -6,6 +6,12 @@ The React frontend for the Job Application Tracker, a full-stack app for trackin
 
 The Spring Boot REST API lives in [job-tracker](https://github.com/lance-zou-k/job-tracker). Screenshots, architecture and the API reference are in that repo's README.
 
+## Demo
+
+[![Watch the 2-minute demo on YouTube](docs/demo-thumbnail.png)](https://youtu.be/zinsAG0lcwE)
+
+A 2-minute walkthrough: sign up, log in, add applications, see the dashboard update, delete, and log out.
+
 ## Features
 
 - Sign up and log in; the JWT from the API is stored and sent with every request
